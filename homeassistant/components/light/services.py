@@ -13,6 +13,7 @@ from .const import (
     DATA_COMPONENT,
     LIGHT_TURN_OFF_SCHEMA,
     LIGHT_TURN_ON_SCHEMA,
+    LightEntityFeature,
     LightService,
     LightServiceArgument,
 )
@@ -101,4 +102,11 @@ def async_setup_services(hass: HomeAssistant) -> None:
             partial(_preprocess_data, hass),
         ),
         _async_handle_toggle_service,
+    )
+
+    component.async_register_entity_service(
+        LightService.STOP_TRANSITION,
+        None,
+        "async_stop_transition",
+        [LightEntityFeature.STOP_TRANSITION],
     )

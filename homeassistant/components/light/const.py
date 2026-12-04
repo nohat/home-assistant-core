@@ -52,6 +52,7 @@ class LightEntityFeature(IntFlag):
     EFFECT = 4
     FLASH = 8
     TRANSITION = 32
+    STOP_TRANSITION = 64
 
 
 class ColorMode(StrEnum):
@@ -164,6 +165,7 @@ VALID_FLASH = probatio.In([FLASH_SHORT, FLASH_LONG])
 class LightService(StrEnum):
     """Store keys for light services."""
 
+    STOP_TRANSITION = "stop_transition"
     TOGGLE = "toggle"
     TURN_OFF = "turn_off"
     TURN_ON = "turn_on"
